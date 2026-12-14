@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>C++ Online Compiler</h1>
+    <textarea id="code" style="width:80%; height:150px">#include <iostream>
+using namespace std;
+int main() { cout << "Hello from Docker!"; return 0; }</textarea>
+    <br>
+    <button onclick="runCode()">Run Code</button>
+    <pre id="output" style="border:1px solid #ccc; padding:10px;"></pre>
+
+    <script>
+        async function runCode() {
+            const code = document.getElementById('code').value;
+            const output = document.getElementById('output');
+            output.innerText = "Running...";
+            
+            try {
+                const res = await fetch('http://127.0.0.1:3000/', {
+                    method: 'POST',
+                    body: code
+                });
+                const text = await res.text();
+                console.log("Server Response:", text); // F12 -> Console mein dekho
+                output.innerText = text;
+            } catch (err) {
+                output.innerText = "Error: " + err;
+            }
+        }
+    </script>
+</body>
+</html>

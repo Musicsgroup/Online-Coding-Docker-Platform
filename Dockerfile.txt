@@ -1,0 +1,5 @@
+# Use official C++ compiler image
+FROM gcc:latest
+
+# Set a working directory for safety
+WORKDIR /usr/src/app
